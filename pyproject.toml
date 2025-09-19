@@ -1,0 +1,11 @@
+[project]
+name = "fastdb-cli"
+version = "0.1.0"
+dependencies = [
+    "typer",
+    "requests",
+    "rich",
+]
+
+[project.scripts]
+fastdb = "fastdb.main:app"
