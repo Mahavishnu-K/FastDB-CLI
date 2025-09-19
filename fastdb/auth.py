@@ -70,14 +70,16 @@ def status():
         response.raise_for_status()
         user_data = response.json()
         
+        console.print()
         console.print(f"[bold green]Logged in as:[/] [cyan]{user_data['email']}[/]")
         
         current_db = config.get_config_value("current_database")
         if current_db:
-            console.print(f"[bold]Target Database:[/] [blue]{current_db}[/]")
+            console.print(f"[bold]Target Database:[/] [cyan]{current_db}[/]")
         else:
             console.print("No target database selected. Run [bold cyan]fastdb use <db_name>[/bold cyan].")
-            
+        console.print()
+        
     except requests.exceptions.HTTPError:
         console.print("[bold red]Your session has expired or is invalid.[/bold red] Please log in again.")
         config.update_config("auth_token", None)
